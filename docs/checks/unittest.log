@@ -1,0 +1,30 @@
+# 命令：python -m unittest discover -s tests -v
+# 说明：unittest 把逐条用例结果写到标准错误流，以下为 stdout + stderr 合并后的真实输出
+# 工作目录：仓库根目录（clawhunt-2667-ui-microcopy）
+# 环境：Windows / PowerShell 5.1 / Python 3.11.9（仅标准库）
+# 时间：2026-12-07 12:47:32 +08:00
+# 退出码：0
+----- 实际输出 -----
+
+test_buttons_within_six_cjk (test_microcopy.CleanDataTest.test_buttons_within_six_cjk) ... ok
+test_count_helpers (test_microcopy.CleanDataTest.test_count_helpers) ... ok
+test_docs_match_data (test_microcopy.CleanDataTest.test_docs_match_data) ... ok
+test_eight_scenarios_six_examples (test_microcopy.CleanDataTest.test_eight_scenarios_six_examples) ... ok
+test_every_example_has_bad_and_diff (test_microcopy.CleanDataTest.test_every_example_has_bad_and_diff) ... ok
+test_no_issues (test_microcopy.CleanDataTest.test_no_issues) ... ok
+test_button_label_too_long (test_microcopy.NegativeControlTest.test_button_label_too_long) ... ok
+test_checklist_too_short (test_microcopy.NegativeControlTest.test_checklist_too_short) ... ok
+test_clean_after_restore (test_microcopy.NegativeControlTest.test_clean_after_restore) ... ok
+test_drop_example_hits_scn_examples (test_microcopy.NegativeControlTest.test_drop_example_hits_scn_examples) ... ok
+test_forbidden_person_pronoun (test_microcopy.NegativeControlTest.test_forbidden_person_pronoun) ... ok
+test_generic_confirm_button (test_microcopy.NegativeControlTest.test_generic_confirm_button) ... ok
+test_marketing_word (test_microcopy.NegativeControlTest.test_marketing_word) ... ok
+test_missing_bad_example (test_microcopy.NegativeControlTest.test_missing_bad_example) ... ok
+test_sms_over_budget (test_microcopy.NegativeControlTest.test_sms_over_budget) ... ok
+test_title_over_limit (test_microcopy.NegativeControlTest.test_title_over_limit) ... ok
+test_unknown_placeholder (test_microcopy.NegativeControlTest.test_unknown_placeholder) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.039s
+
+OK

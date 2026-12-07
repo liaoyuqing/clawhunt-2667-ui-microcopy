@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "title": "活动报名按钮：6 种状态标准文案",
+  "scope": "活动详情页（小程序主按钮、官网详情页、工作台预览）的报名主按钮。按钮文字只允许汉字，汉字数 ≤6。",
+  "limit_cjk": 6,
+  "state_field": "event.signup_state（后端返回，取值见下表 key）",
+  "priority_note": "同一时刻只呈现一种状态，按「已结束 → 已报名 → 候补中 → 需审核 → 已满可候补 → 可报名」的顺序判定，避免出现两个按钮。",
+  "states": [
+    {
+      "key": "open",
+      "name": "可报名",
+      "label": "立即报名",
+      "disabled": false,
+      "when": "活动未开始、未满员，且当前账号没有报名记录。",
+      "click": "进入报名表单；提交成功后按钮切到「已报名」。",
+      "helper": "剩余 12 个名额，报名截止 12 月 2 日 18:00。",
+      "aria_label": "立即报名，剩余 12 个名额",
+      "analytics": "event_signup_click"
+    },
+    {
+      "key": "registered",
+      "name": "已报名",
+      "label": "已报名",
+      "disabled": true,
+      "when": "当前账号已有有效报名记录，且活动未结束。",
+      "click": "不响应点击；右侧提供「查看报名」文字链进入报名详情。",
+      "helper": "入场码在「我的报名」里，活动当天出示。",
+      "aria_label": "已报名，不可重复报名",
+      "analytics": "event_signup_registered_view"
+    },
+    {
+      "key": "waitlisted",
+      "name": "候补中",
+      "label": "候补中",
+      "disabled": true,
+      "when": "名额已满，当前账号已加入候补队列。",
+      "click": "不响应点击；提供「查看候补位次」文字链。",
+      "helper": "你排在第 2 位，有空位时按顺序通知你。",
+      "aria_label": "候补中，当前第 2 位",
+      "analytics": "event_signup_waitlist_view"
+    },
+    {
+      "key": "full_waitlist",
+      "name": "已满可候补",
+      "label": "加入候补",
+      "disabled": false,
+      "when": "名额已满，当前账号没有报名或候补记录，且候补未关闭。",
+      "click": "加入候补队列，成功后按钮切到「候补中」。",
+      "helper": "当前 68/68 已满，加入候补后有空位按顺序通知。",
+      "aria_label": "加入候补，当前已满员",
+      "analytics": "event_signup_waitlist_join"
+    },
+    {
+      "key": "review",
+      "name": "需审核",
+      "label": "申请报名",
+      "disabled": false,
+      "when": "活动开启报名审核，当前账号尚未提交申请。",
+      "click": "进入报名表单；提交后按钮切到「审核中」文字态并在站内信通知结果。",
+      "helper": "提交后由主办方审核，1 个工作日内出结果。",
+      "aria_label": "申请报名，需主办方审核",
+      "analytics": "event_signup_apply"
+    },
+    {
+      "key": "ended",
+      "name": "已结束",
+      "label": "已结束",
+      "disabled": true,
+      "when": "活动结束时间已过，或活动被取消。",
+      "click": "不响应点击；提供「查看活动回顾」文字链（有回顾内容时）。",
+      "helper": "活动已于 12 月 3 日 14:00 结束。",
+      "aria_label": "活动已结束，不可报名",
+      "analytics": "event_signup_ended_view"
+    }
+  ],
+  "rules": [
+    "按钮文字只写状态或动作，不加标点、不加「点击」二字。",
+    "可点的三种状态用动词开头（立即报名 / 加入候补 / 申请报名）；不可点的三种状态用状态词（已报名 / 候补中 / 已结束）。",
+    "不可点状态用 aria-disabled 与灰底，同时保留说明文案，不只靠颜色传达。",
+    "按钮下方说明文案 ≤30 字，写剩余名额、截止时间、候补位次或审核时长中的一项。",
+    "状态由后端 signup_state 决定，前端不自行推断；未知取值降级为「已结束」并上报埋点。"
+  ]
+}

@@ -1,0 +1,9 @@
+# 命令：python tools/build_docs.py
+# 工作目录：仓库根目录（clawhunt-2667-ui-microcopy）
+# 环境：Windows / PowerShell 5.1 / Python 3.11.9（仅标准库）
+# 时间：2026-12-07 12:47:32 +08:00
+# 退出码：0
+----- 实际输出 -----
+[已生成] docs\microcopy-chapter.md
+[已生成] docs\button-states.md
+[已生成] docs\checklist.md

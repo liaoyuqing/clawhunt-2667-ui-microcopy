@@ -1,0 +1,255 @@
+{
+  "schema": "clawhunt-2667/validation-report@1",
+  "summary": {
+    "scenarios": 8,
+    "examples": 48,
+    "examples_per_scenario": {
+      "S1": 6,
+      "S2": 6,
+      "S3": 6,
+      "S4": 6,
+      "S5": 6,
+      "S6": 6,
+      "S7": 6,
+      "S8": 6
+    },
+    "reward_bad_examples": 48,
+    "buttons": 6,
+    "checklist_total": 18,
+    "checklist_auto": 16,
+    "checklist_review": 2,
+    "rules": 58
+  },
+  "acceptance": [
+    {
+      "id": "AC1",
+      "name": "8 类场景均有写法规则、结构公式与不少于 5 条示范",
+      "pass": true,
+      "detail": "S1 系统通知与站内信 规则 7 条、示范 6 组；S2 表单校验提示 规则 7 条、示范 6 组；S3 错误提示 规则 8 条、示范 6 组；S4 空状态 规则 7 条、示范 6 组；S5 成功反馈 规则 7 条、示范 6 组；S6 确认弹窗 规则 7 条、示范 6 组；S7 加载与等待 规则 7 条、示范 6 组；S8 订阅消息与短信 规则 8 条、示范 6 组",
+      "scenarios": [
+        {
+          "id": "S1",
+          "name": "系统通知与站内信",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S2",
+          "name": "表单校验提示",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S3",
+          "name": "错误提示",
+          "ok": true,
+          "examples": 6,
+          "rules": 8,
+          "formula": true
+        },
+        {
+          "id": "S4",
+          "name": "空状态",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S5",
+          "name": "成功反馈",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S6",
+          "name": "确认弹窗",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S7",
+          "name": "加载与等待",
+          "ok": true,
+          "examples": 6,
+          "rules": 7,
+          "formula": true
+        },
+        {
+          "id": "S8",
+          "name": "订阅消息与短信",
+          "ok": true,
+          "examples": 6,
+          "rules": 8,
+          "formula": true
+        }
+      ]
+    },
+    {
+      "id": "AC2",
+      "name": "每类示范至少 1 组错误示范与改写后版本",
+      "pass": true,
+      "detail": "全部 48 组示范都带错误示范与改写说明"
+    },
+    {
+      "id": "AC3",
+      "name": "报名按钮 6 种状态均有标准文案且不超过 6 个汉字",
+      "pass": true,
+      "detail": "6 种状态：立即报名（4）、已报名（3）、候补中（3）、加入候补（4）、申请报名（4）、已结束（3）；最长 4 个汉字"
+    },
+    {
+      "id": "AC4",
+      "name": "文案自检清单不少于 10 条且每条可逐项判断",
+      "pass": true,
+      "detail": "18 条（自动 16 条、人工 2 条），每条都有判定方法与通过标准"
+    },
+    {
+      "id": "DOC",
+      "name": "docs/ 与 data/ 一致（无文档漂移）",
+      "pass": true,
+      "detail": "生成文档与数据文件逐字一致"
+    }
+  ],
+  "issues": [],
+  "checklist": [
+    {
+      "id": "C01",
+      "item": "第二人称统一用「你」，不出现敬称「您」",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C02",
+      "item": "一句话只有一个动作或一个结果",
+      "mode": "review",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C03",
+      "item": "不出现营销夸大用语",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C04",
+      "item": "时间与数字使用绝对值",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C05",
+      "item": "通知含下一步：具体时间或明确入口",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C06",
+      "item": "错误提示给出可执行动作",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C07",
+      "item": "标题 ≤20 字",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C08",
+      "item": "按钮文字 ≤6 个汉字，且为动词＋对象或状态词",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C09",
+      "item": "表单提示含字段名与修改方式",
+      "mode": "review",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C10",
+      "item": "系统故障不泄漏技术细节",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C11",
+      "item": "系统故障含错误编号与联系入口",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C12",
+      "item": "空状态含一个主动作",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C13",
+      "item": "确认弹窗按钮不使用「确定」「是」「好的」",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C14",
+      "item": "不可逆操作说明后果与不可恢复",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C15",
+      "item": "变量使用 {中文名} 占位并通过长度预算",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C16",
+      "item": "短信 ≤70 字，含签名与退订（验证码除外）",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C17",
+      "item": "成功反馈说明下一步或后续",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    },
+    {
+      "id": "C18",
+      "item": "超过 3 秒的等待说明在做什么与预计时间",
+      "mode": "auto",
+      "status": "pass",
+      "issues": []
+    }
+  ],
+  "docs": {
+    "consistent": true,
+    "problems": []
+  },
+  "passed": true
+}
